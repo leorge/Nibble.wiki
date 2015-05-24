@@ -29,9 +29,9 @@ Thus, time complexity of insertion sort with binary search is also *O*(*n*^2).
     qsort(3)        usec = 1451   call = 0 compare = 42861   copy = 0
     insert_linear() usec = 108013 call = 1 compare = 4046091 copy = 4050101
     insert_binary() usec = 39052  call = 1 compare = 40287   copy = 4051894
-[insert_linear](https://github.com/leorge/qmisort/blob/master/insert_linear.c)
+[insert_linear](https://github.com/leorge/Nibble/blob/master/insert_linear.c)
 : Insertion sort with linear search.  
-[insert_binary](https://github.com/leorge/qmisort/blob/master/insert_binary.c)
+[insert_binary](https://github.com/leorge/Nibble/blob/master/insert_binary.c)
 : Insertion sort with binary search.  
 Comparisons of insert_binary() is the least.
 However, copies are quadratic.
@@ -105,15 +105,15 @@ and pointer sorting omitted indexing and reordering from index sorting.
     mi_pnibble(*)    usec = 49180 call = 16383 compare = 1639295 copy = 100011
     mi_pbin(*)       usec = 49118 call = 16383 compare = 1531680 copy = 100011
     mi_pnblbin(*)    usec = 49839 call = 16383 compare = 1531680 copy = 100011
-[merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c)
+[merge_pointer(\*)](https://github.com/leorge/Nibble/blob/master/imerge_sort.c)
 : entire merge sort.  
-[mi_psort(\*)](https://github.com/leorge/qmisort/blob/master/merge_insert.c)
+[mi_psort(\*)](https://github.com/leorge/Nibble/blob/master/merge_insert.c)
 : hybrid sorting of merge sort and insertion sort type 1.  
-[mi_pnibble(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
+[mi_pnibble(\*)](https://github.com/leorge/Nibble/blob/master/merge_nblbin.c)
 : type 2.  
-[mi_pbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_insbin.c)
+[mi_pbin(\*)](https://github.com/leorge/Nibble/blob/master/merge_insbin.c)
 : type 3.  
-[mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
+[mi_pnblbin(\*)](https://github.com/leorge/Nibble/blob/master/merge_nblbin.c)
 : type 4.  
 Comparisons by binary search is the least,
 and Linear search is the most.
@@ -122,12 +122,12 @@ Elapsed time (usec =) is unreliable.
 The following chart is accurate elapsed time in various N.
 Y axis is normalized **elapsed time / *n*log(*n*)**,
 where value of qsort(3) at N=2^20 is 1.  
-![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
+![insert16](https://github.com/leorge/Nibble/wiki/images/insert16.png)  
+Data is [here](https://github.com/leorge/Nibble/wiki/text/insert16).  
 Except qsort(3), there is a bit of difference while N is small,
 and is not so different from each other when amount of array exceeds cache memory (9MiB).  
 The following chart is ratios of 4 merge insertion sort to merge_pointer(\*).  
-![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
+![VsMergeSort](https://github.com/leorge/Nibble/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
 However, the difference is within 2% when N is large.
 The demerit of [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
@@ -135,8 +135,8 @@ weakens the merit of insertion sort.
 I think that entire merge sort is enough for index sorting.  
 
 However, insertion sort is effective for array sorting as below.  
-![qmi16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/qmi16).  
+![qmi16](https://github.com/leorge/Nibble/wiki/images/qmi16.png)  
+Data is [here](https://github.com/leorge/Nibble/wiki/text/qmi16).  
 [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 : Hybrid sorting of array sorting of quick sort and index sorting of merge sort.  
 QMI linear :
@@ -146,7 +146,3 @@ Binary search and nibble insertion is added to QM sort.
 
 **QMI**(**Q**uick, **M**erge and **I**nsertion) sort is the fastest.
 Nibble insertion with binary search is not effective than conventional insertion with linear search.  
-***
-[Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-[Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  
